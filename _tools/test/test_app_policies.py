@@ -219,8 +219,9 @@ class ServerInPetroGramOnly(Case):
     app's docs). Since 7 December 2026 the summary and sections 3, 8 and 10
     of its policy say so too, so that they do not contradict 6j (section 3
     said the app asks the EIA itself), and the policy has a date of its own.
-    OreGram has no server, and its policy names none. Both policies are
-    dated 26 December 2026 (the telephone number); PetroGram's terms and its
+    OreGram has no server, and its policy names none. PetroGram's policy is
+    dated 26 December 2026 (the telephone number), OreGram's 27 December (the
+    field and sensor tools in section 6i); PetroGram's terms and its
     page for deleting an account are of 25 December, OreGram's of the 24th."""
 
     DATE = {'en': '24 December 2026', 'az': '24 dekabr 2026', 'ru': '24 декабря 2026 г.',
@@ -235,7 +236,7 @@ class ServerInPetroGramOnly(Case):
         return text[text.index(a):text.index(b)]
 
     def test_each_page_has_its_date(self):
-        for path, day in (('petrogram/privacy', '26'), ('oregram/privacy', '26'), ('petrogram/terms', '25'),
+        for path, day in (('petrogram/privacy', '26'), ('oregram/privacy', '27'), ('petrogram/terms', '25'),
                           ('petrogram/delete-account', '25'), ('oregram/delete-account', '24'), ('oregram/terms', '24')):
             secs = sections(main(page(path)))
             self.assertEqual(list(secs)[:7], DOC_LANGS, path)
@@ -276,6 +277,26 @@ class GooglesArService(Case):
                 eight = text[text.index('<h2>8.'):text.index('<h2>9.')]
                 self.assertRegex(six[:six.index('<h2>', 4)], r'Google Play Services for AR ?[(（]ARCore[)）]', (app, l))
                 self.has(eight, ['Google Play Services for AR', 'ARCore', i], (app, l))
+
+
+class OreGramNamesItsFieldTools(Case):
+    """Section 6i of OreGram's policy names the field logbook (it can use the
+    camera) and the compass (the phone's sensors), in every language."""
+
+    WORDS = {'en': ('field logbook', 'compass'), 'az': ('Çöl jurnal', 'ompas'), 'ru': ('полев', 'омпас'),
+             'ar': ('دفتر الميدان', 'البوصلة'), 'es': ('libreta de campo', 'brújula'),
+             'fr': ('carnet de terrain', 'boussole'), 'zh': ('野外记录本', '指南针'),
+             'pt': ('caderno de campo', 'bússola'), 'tr': ('razi defteri', 'Pusula'),
+             'id': ('buku lapangan', 'kompas'), 'de': ('Feldbuch', 'Kompass'),
+             'it': ('quaderno di campagna', 'bussola'), 'fa': ('دفترچه صحرایی', 'قطب‌نما'),
+             'ja': ('野帳', 'コンパス'), 'ko': ('야외 기록장', '나침반'), 'zhHant': ('野外記錄本', '指南針')}
+
+    def test_section_6i_names_them(self):
+        secs = sections(main(page('oregram/privacy')))
+        self.assertEqual(set(secs), set(self.WORDS))
+        for l, (_, text) in secs.items():
+            six = text[text.index('<h2>6ط.' if l == 'ar' else '<h2>6i.'):]
+            self.has(six[:six.index('<h2>', 4)], self.WORDS[l], l)
 
 
 class OreGramNamesBothPurchases(Case):

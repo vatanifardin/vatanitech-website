@@ -1,0 +1,21 @@
+# Vatani Tech's bank account for job posts, shown on the page
+# "Advertise on MarineGram" (/marinegram/advertise/, in all three languages).
+#
+# OWNER: copy each value from the bank's "Account requisites" PDF and paste
+# it after the colon of its line, then ask Claude to build and publish.
+# Leave a line empty to leave it off the page. While every line is empty,
+# the page shows "[Bank details: to be filled in by the owner]".
+# Do not change the words before the colons: the build reads them.
+# Everything here is public: it goes on the website and on GitHub.
+
+Beneficiary name: VATANI TECH LLC
+Account number (IBAN): AZ53PAHA40160USDHC0100840493
+Currency: USD
+Bank: "PASHA Bank" OJSC
+Bank address: 99 Central Boulevard Str., Baku, Azerbaijan
+Bank SWIFT: PAHAAZ22
+TIN: 2306903441
+Correspondent bank: THE BANK OF NEW YORK MELLON
+Correspondent bank address: 240 GREENWICH STREET
+Correspondent bank SWIFT: IRVTUS3N
+Correspondent account: 8901673714

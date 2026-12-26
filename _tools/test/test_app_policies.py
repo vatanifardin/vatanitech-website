@@ -299,6 +299,38 @@ class OreGramNamesItsFieldTools(Case):
             self.has(six[:six.index('<h2>', 4)], self.WORDS[l], l)
 
 
+class OreGramSaysWhoCanReadSyncedNotes(Case):
+    """Section 6f of OreGram's policy said "Only you can read them". No other
+    user can, but the notes are not end-to-end encrypted: since 27 December
+    2026 it says so, and names both who run the database, in every language."""
+
+    OLD = {'en': 'Only you can read them.',
+           'az': 'Onları yalnız siz oxuya bilərsiniz.',
+           'ru': 'Прочитать их можете только вы.',
+           'ar': 'لا يمكن لأحد غيرك قراءتها.',
+           'es': 'Solo tú puedes leerlos.',
+           'fr': 'Vous seul pouvez les lire.',
+           'zh': '只有您本人可以读取。',
+           'pt': 'Só o próprio utilizador os pode ler.',
+           'tr': 'Bunları yalnızca siz okuyabilirsiniz.',
+           'id': 'Hanya Anda yang dapat membacanya.',
+           'de': 'Nur Sie können sie lesen.',
+           'it': 'Solo tu puoi leggerli.',
+           'fa': 'فقط شما می\u200cتوانید آن\u200cها را بخوانید.',
+           'ja': 'これらを読めるのはあなただけです。',
+           'ko': '이 데이터는 사용자 본인만 읽을 수 있습니다.',
+           'zhHant': '只有你可以讀取這些資料。'}
+
+    def test_section_6f_is_exact(self):
+        secs = sections(main(page('oregram/privacy')))
+        self.assertEqual(set(secs), set(self.OLD))
+        for l, (_, text) in secs.items():
+            six = text[text.index('<h2>6و.' if l == 'ar' else '<h2>6f.'):]
+            six = six[:six.index('<h2>', 4)]
+            self.has(six, ['Vatani Tech'], l)
+            self.lacks(six, [self.OLD[l]], l)
+
+
 class OreGramNamesBothPurchases(Case):
     """OreGram sells "Remove ads" and Pro (Products in lib/entitlement.dart of
     the app): its policy names Pro in the summary and in sections 2 to 5, 8

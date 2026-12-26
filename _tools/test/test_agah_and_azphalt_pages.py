@@ -30,9 +30,15 @@ TERMS_SAY = {
     'bible-guardians': {'en': ['A tip unlocks nothing', 'CC BY 3.0 BR'], 'az': ['Bəxşiş heç nəyi açmır', 'CC BY 3.0 BR'],
                         'ru': ['Чаевые ничего не открывают', 'CC BY 3.0 BR']},
     # true before and after crystals, ads, rooms and the account are switched on
-    'domino-freedom': {'en': ['it is not switched on yet', 'never an advantage', 'No ad interrupts a game', 'the balance goes below zero'],
-                       'az': ['hələ işə salınmayıb', 'heç vaxt üstünlük vermir', 'Heç bir reklam oyunu yarımçıq kəsmir', 'balans sıfırdan aşağı düşür'],
-                       'ru': ['ещё не включено', 'никогда — преимущество', 'Игру реклама никогда не прерывает', 'баланс опускается ниже нуля']},
+    'domino-freedom': {'en': ['it is not switched on yet', 'never an advantage', 'No ad interrupts a game', 'the balance goes below zero',
+                              'within 14 days of buying crystals', 'can be given back in the app for 14 days', 'crystals cannot be turned into coins',
+                              'before you delete the account', 'you keep all the rights', 'does not take away anything you have already bought'],
+                       'az': ['hələ işə salınmayıb', 'heç vaxt üstünlük vermir', 'Heç bir reklam oyunu yarımçıq kəsmir', 'balans sıfırdan aşağı düşür',
+                              'alışdan sonra 14 gün ərzində', 'tətbiqdə geri qaytara bilərsiniz', 'kristalları isə sikkəyə çevirmək olmur',
+                              'hesabı silməzdən əvvəl', 'bütün hüquqlar sizdə qalır', 'aldığınız heç nəyi sizdən almır'],
+                       'ru': ['ещё не включено', 'никогда — преимущество', 'Игру реклама никогда не прерывает', 'баланс опускается ниже нуля',
+                              'в течение 14 дней после покупки кристаллов', 'можно вернуть в приложении в течение 14 дней', 'а кристаллы — в монеты',
+                              'до удаления учётной записи', 'за вами остаются все права', 'не отнимает ничего из того']},
     # 13 and over; the shop is for trying out
     'oghuz-legends': {'en': ['aged 13 and over', 'no real money is taken'], 'az': ['13 yaşdan yuxarı', 'real pul tutulmur'],
                       'ru': ['от 13 лет', 'настоящие деньги не списываются']},

@@ -1,0 +1,134 @@
+# Puts the website online, together with MarineGram's weather file.
+#
+# The MarineGram app downloads https://vatanitech.com/marinegram/weather.bin:
+# one file (about 1.6 MB) with the forecast of wind, waves, air pressure and
+# water temperature for the whole world, made here four times a day from the
+# free data of the US weather service (NOAA). It is not saved in this
+# repository, which would grow by 6 MB a day: it exists only on the website.
+#
+# For this to work: Settings -> Pages -> Source is "GitHub Actions" (not
+# "Deploy from a branch"; changing it back brings the old way back).
+#
+# Three jobs. "forecast" reads NOAA's files with packages from outside: it can
+# only read, and hands over one file, never a page. "site" copies the pages,
+# checks that file and packs both. "deploy" alone may publish.
+#
+# After a push only the pages are new; the forecast that is online stays. If
+# NOAA cannot be reached, the old forecast stays as well and the run turns red
+# (GitHub sends an email). To run it by hand: Actions -> "Website and weather"
+# -> Run workflow.
+name: Website and weather
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # NOAA's forecasts of 00, 06, 12 and 18 UTC are complete 5 hours later.
+    - cron: '25 5,11,17,23 * * *'
+  # The price robot's push starts no other workflow, so its end does.
+  workflow_run:
+    workflows: ['Geo-Rulers monthly prices']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    # A fixed system: the packages are tried with its Python (3.12).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Install the packages, each with its fingerprint checked
+        run: |
+          python3 -m venv "$RUNNER_TEMP/python"
+          "$RUNNER_TEMP/python/bin/pip" install --quiet --require-hashes --only-binary :all: -r _tools/weather/requirements.txt
+
+      - name: Make the forecast
+        run: |
+          mkdir "$RUNNER_TEMP/new"
+          "$RUNNER_TEMP/python/bin/python" -I _tools/weather/make_weather.py "$RUNNER_TEMP/new/weather.bin"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: weather
+          path: ${{ runner.temp }}/new/weather.bin
+          if-no-files-found: error
+          retention-days: 1
+
+  site:
+    needs: forecast
+    # Also when the forecast failed or was not asked for.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      # The same files as before: nothing whose name starts with a dot or "_".
+      - name: Copy the pages
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git ls-files -z | grep -zvE '(^|/)[._]|^CNAME$' | xargs -0 cp --parents -t "$RUNNER_TEMP/site"
+
+      - name: Take the new forecast
+        if: needs.forecast.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: weather
+          path: ${{ runner.temp }}/new
+
+      # No new one: the one that is online now goes along again. Only "404"
+      # (there has never been one) may leave it out; any other answer stops
+      # the run, and the website stays as it is.
+      - name: Or keep the forecast that is online
+        if: needs.forecast.result != 'success'
+        run: |
+          mkdir "$RUNNER_TEMP/new"
+          code=$(curl -sS --retry 5 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/new/weather.bin" -w '%{http_code}' "https://vatanitech.com/marinegram/weather.bin?run=$GITHUB_RUN_ID")
+          echo "The website answered $code."
+          if [ "$code" = 404 ]; then rm "$RUNNER_TEMP/new/weather.bin"; else [ "$code" = 200 ]; fi
+
+      - name: Check the forecast and put it with the pages
+        run: |
+          if [ -f "$RUNNER_TEMP/new/weather.bin" ]; then
+            python3 -I _tools/weather/check_weather.py "$RUNNER_TEMP/new/weather.bin"
+            cp "$RUNNER_TEMP/new/weather.bin" "$RUNNER_TEMP/site/marinegram/weather.bin"
+          fi
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: site
+    if: ${{ !cancelled() && needs.site.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.put.outputs.page_url }}
+    steps:
+      - id: put
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

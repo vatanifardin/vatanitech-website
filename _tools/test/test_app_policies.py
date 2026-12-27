@@ -236,7 +236,7 @@ class ServerInPetroGramOnly(Case):
         return text[text.index(a):text.index(b)]
 
     def test_each_page_has_its_date(self):
-        for path, day in (('petrogram/privacy', '26'), ('oregram/privacy', '27'), ('petrogram/terms', '25'),
+        for path, day in (('petrogram/privacy', '27'), ('oregram/privacy', '27'), ('petrogram/terms', '25'),
                           ('petrogram/delete-account', '25'), ('oregram/delete-account', '24'), ('oregram/terms', '24')):
             secs = sections(main(page(path)))
             self.assertEqual(list(secs)[:7], DOC_LANGS, path)
@@ -329,6 +329,37 @@ class OreGramSaysWhoCanReadSyncedNotes(Case):
             six = six[:six.index('<h2>', 4)]
             self.has(six, ['Vatani Tech'], l)
             self.lacks(six, [self.OLD[l]], l)
+
+
+class PetroGramSaysWhoCanReadSyncedNotes(Case):
+    """The same correction in section 6f of PetroGram's policy, on the same
+    day, in its sixteen languages. The rest of 6f, with the Pro data that is
+    never synced, stayed."""
+
+    OLD = {**{l: old for l, old in OreGramSaysWhoCanReadSyncedNotes.OLD.items() if l not in ('it', 'ko', 'zhHant')},
+           'ms': 'Hanya anda yang dapat membacanya.',
+           'nl': 'Alleen jij kunt ze lezen.',
+           'nb': 'Bare du kan lese dem.'}
+
+    def six(self, l, text):
+        six = text[text.index('<h2>6و.' if l == 'ar' else '<h2>6f.'):]
+        return six[:six.index('<h2>', 4)]
+
+    def test_section_6f_is_exact(self):
+        secs = sections(main(page('petrogram/privacy')))
+        self.assertEqual(set(secs), set(self.OLD))
+        for l, (_, text) in secs.items():
+            six = self.six(l, text)
+            self.has(six, ['Vatani Tech', 'Pro'], l)
+            self.lacks(six, [self.OLD[l]], l)
+
+    def test_both_apps_say_it_in_the_same_words(self):
+        petro, ore = (sections(main(page(p))) for p in ('petrogram/privacy', 'oregram/privacy'))
+        for l in set(petro) & set(ore):
+            a, b = self.six(l, petro[l][1]), self.six(l, ore[l][1])
+            # OreGram's 6f, without its closing tag, is the start of PetroGram's.
+            self.assertTrue(a[:a.index('</h2>')] == b[:b.index('</h2>')], l)
+            self.assertIn(b[b.index('<p>'):b.rindex('</p>')].strip(), a, l)
 
 
 class OreGramNamesBothPurchases(Case):

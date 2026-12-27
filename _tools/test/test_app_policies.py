@@ -362,6 +362,23 @@ class PetroGramSaysWhoCanReadSyncedNotes(Case):
             self.assertIn(b[b.index('<p>'):b.rindex('</p>')].strip(), a, l)
 
 
+class PetroGramNamesTheSensorTools(Case):
+    """Section 6i of PetroGram's policy names the five sensor tools of Pro,
+    in its sixteen languages: the barometer stands for them here."""
+
+    BAROMETER = {'en': 'barometer', 'az': 'barometr', 'ru': 'барометр', 'ar': 'والبارومتر', 'es': 'barómetro',
+                 'fr': 'baromètre', 'zh': '气压计', 'pt': 'barómetro', 'tr': 'barometre', 'id': 'barometer',
+                 'ms': 'barometer', 'de': 'Barometer', 'fa': 'فشارسنج', 'nl': 'barometer', 'nb': 'barometer',
+                 'ja': '気圧計'}
+
+    def test_section_6i_names_them(self):
+        secs = sections(main(page('petrogram/privacy')))
+        self.assertEqual(set(secs), set(self.BAROMETER))
+        for l, (_, text) in secs.items():
+            six = text[text.index('<h2>6ط.' if l == 'ar' else '<h2>6i.'):]
+            self.has(six[:six.index('<h2>', 4)], [self.BAROMETER[l]], l)
+
+
 class OreGramNamesBothPurchases(Case):
     """OreGram sells "Remove ads" and Pro (Products in lib/entitlement.dart of
     the app): its policy names Pro in the summary and in sections 2 to 5, 8

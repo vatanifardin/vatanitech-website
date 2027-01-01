@@ -340,7 +340,8 @@ TX = {
 # full ap_credits on its page).
 'cap_drive': ('Drive', 'Sürün', 'Езжайте'),
 'cap_sky': ('Sky', 'Səma', 'Небо'),
-'ap_sub': ('Azerbaijan, on four wheels.', 'Azərbaycan, dörd təkər üstündə.', 'Азербайджан на четырёх колёсах.'),
+# The motto, in the owner's words (2 January 2027); az and ru are translations.
+'ap_sub': ('Drive across Azerbaijan from A to Z.', 'Sükan arxasında Azərbaycanı A-dan Z-yə gəzin.', 'Проедьте весь Азербайджан от А до Я.'),
 'ap_lead': ('An open-world driving game for Windows PC on the real roads of Azerbaijan: from Baku and the Absheron Peninsula to Ganja, Shaki, Quba and Nakhchivan.',
             'Windows kompüterləri üçün açıq dünyalı sürücülük oyunu, Azərbaycanın real yollarında: Bakı və Abşeron yarımadasından Gəncə, Şəki, Quba və Naxçıvanadək.',
             'Игра о вождении в открытом мире для Windows на настоящих дорогах Азербайджана: от Баку и Апшеронского полуострова до Гянджи, Шеки, Губы и Нахчывана.'),

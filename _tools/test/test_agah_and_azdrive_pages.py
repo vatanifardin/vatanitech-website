@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """The site after 24 December 2026 (owner): Domino Global is gone, Agah is on
-the home page, and Agah and Azphalt each have a page in the three languages,
+the home page, and Agah and AzDrive each have a page in the three languages,
 with a privacy policy and terms of use of their own. The four apps that have
 neither yet must not lead to a page that does not exist. Also here: every page starts with the
 link that skips to its content, says what a shared link shows, and the
 moving picture named for each app exists in assets/hero.js.
-Run: python3 -I -B _tools/test/test_agah_and_azphalt_pages.py
+Run: python3 -I -B _tools/test/test_agah_and_azdrive_pages.py
 
 It reads the built pages in this folder; nothing is built.
 """
@@ -17,11 +17,11 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 # The pages of 24 December 2026 (the last four got theirs so that every app
-# on the home page has one to discover). Agah and Azphalt have a privacy
+# on the home page has one to discover). Agah and AzDrive have a privacy
 # policy and terms of use (terms: _tools/solo_texts_pc.py), and so have the
 # other four (_tools/solo_texts_four.py).
-NEW = ('agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
-WRITTEN = {'agah': 'Agah', 'azphalt': 'Azphalt'}
+NEW = ('agah', 'azdrive', 'bible-guardians', 'domino-freedom', 'oghuz-legends', 'torah-guardians')
+WRITTEN = {'agah': 'Agah', 'azdrive': 'AzDrive'}
 THE_FOUR = tuple(s for s in NEW if s not in WRITTEN)
 # What the terms of the four must go on saying while it is true of the app
 # (the facts are at the top of solo_texts_four.py).
@@ -48,12 +48,12 @@ TERMS_SAY = {
                         'ru': ['не выносит решений', 'учёные его ещё не проверяли', 'раввин эти настройки ещё не проверял']},
 }
 # What each policy must go on saying while it is true of the program: the
-# one use of the internet (Agah) or none at all (Azphalt).
+# one use of the internet (Agah) or none at all (AzDrive).
 SAYS = {
     ('agah', 'privacy'): {'en': 'huggingface.co', 'az': 'huggingface.co', 'ru': 'huggingface.co'},
     ('agah', 'terms'): {'en': 'read the source page yourself', 'az': 'mənbə səhifəni özünüz oxuyun', 'ru': 'прочитайте страницу источника сами'},
-    ('azphalt', 'privacy'): {'en': 'does not use the internet', 'az': 'internetdən istifadə etmir', 'ru': 'не использует интернет'},
-    ('azphalt', 'terms'): {'en': 'OpenStreetMap contributors', 'az': 'OpenStreetMap contributors', 'ru': 'OpenStreetMap contributors'},
+    ('azdrive', 'privacy'): {'en': 'does not use the internet', 'az': 'internetdən istifadə etmir', 'ru': 'не использует интернет'},
+    ('azdrive', 'terms'): {'en': 'OpenStreetMap contributors', 'az': 'OpenStreetMap contributors', 'ru': 'OpenStreetMap contributors'},
 }
 WORDS = {'en': 'Technical support', 'az': 'Texniki dəstək', 'ru': 'Техническая поддержка'}
 
@@ -160,7 +160,7 @@ class TheNewPages(unittest.TestCase):
             self.assertEqual(len(shape), 3, slug)
             self.assertTrue(shape[0] == shape[1] == shape[2], (slug, shape))
 
-    def test_agah_and_azphalt_have_a_policy_and_terms(self):
+    def test_agah_and_azdrive_have_a_policy_and_terms(self):
         sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
         for slug, name in WRITTEN.items():
             for lang, pre in PRE.items():
@@ -182,7 +182,7 @@ class TheNewPages(unittest.TestCase):
 
     def test_the_two_policies_say_what_the_programs_do(self):
         """Agah goes online for one thing, a model from Hugging Face on the
-        user's click; Azphalt for nothing. Neither policy may name an
+        user's click; AzDrive for nothing. Neither policy may name an
         account, ads or statistics as something the program has."""
         for slug in WRITTEN:
             html = (SITE / slug / 'privacy' / 'index.html').read_text(encoding='utf-8')
@@ -197,15 +197,37 @@ class TheNewPages(unittest.TestCase):
                 target = SITE / href.lstrip('/')
                 self.assertTrue(target.is_file() or (target / 'index.html').is_file(), (name, href))
 
-    def test_azphalt_pictures_and_the_names_of_its_map_data(self):
+    def test_azdrive_pictures_and_the_names_of_its_map_data(self):
         for lang, pre in PRE.items():
-            html = (SITE / pre / 'azphalt' / 'index.html').read_text(encoding='utf-8')
+            html = (SITE / pre / 'azdrive' / 'index.html').read_text(encoding='utf-8')
             shots = re.findall(r'<figure class="shot[^>]*><img src="(/assets/img/[\w-]+\.webp)\?v=\w+" alt="([^"]+)" width="1280" height="720"', html)
             self.assertEqual(len(shots), 4, lang)
             for src, alt in shots:
                 self.assertTrue((SITE / src.lstrip('/')).is_file(), src)
             for owner in ('OpenStreetMap', 'Microsoft', 'ESA WorldCover'):     # the licences ask for their names
                 self.assertIn(owner, html, (lang, owner))
+
+
+class TheGameHasANewName(unittest.TestCase):
+    """Owner, 1 January 2027: the game Azphalt is called AzDrive. Its old
+    addresses stay, as small pages that lead on; nothing else names it."""
+    OLD = {f'{pre}azphalt/{kind}' for pre in PRE.values() for kind in ('', 'privacy/', 'terms/')}
+
+    def test_only_the_old_addresses_know_the_old_name(self):
+        for name, html in pages():
+            if name.removesuffix('index.html') not in self.OLD:
+                self.assertNotRegex(html, r'(?i)azphalt', name)
+        for f in ('sitemap.xml', 'assets/hero.js', 'assets/site.js', 'assets/site.css'):
+            self.assertNotRegex((SITE / f).read_text(encoding='utf-8'), r'(?i)azphalt', f)
+
+    def test_each_old_address_leads_to_the_same_page_of_azdrive(self):
+        for old in self.OLD:
+            html = (SITE / old / 'index.html').read_text(encoding='utf-8')
+            to = '/' + old.replace('azphalt', 'azdrive')
+            self.assertRegex(html, rf'<meta http-equiv="refresh" content="\d+; url={re.escape(to)}">', old)
+            self.assertIn(f'href="{to}"', html, old)
+            self.assertIn('<meta name="robots" content="noindex">', html, old)
+            self.assertTrue((SITE / to.lstrip('/') / 'index.html').is_file(), to)
 
 
 class EveryPage(unittest.TestCase):

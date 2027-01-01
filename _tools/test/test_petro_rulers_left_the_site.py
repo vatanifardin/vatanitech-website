@@ -43,7 +43,7 @@ SAYS = {'petro-rulers': {'en': ('Petro-Rulers is now part of', 'PetroGram Pro'),
 # The apps on the home page (owner, 23 December 2026; on 24 December 2026
 # Domino Global left, there is only Domino Freedom, and Agah came), in the
 # order of the alphabet (owner, 24 December 2026).
-APPS = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
+APPS = ['agah', 'azdrive', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
         'oregram', 'petrogram', 'quran-guardians', 'torah-guardians']
 _WORK = None
 COPY = None

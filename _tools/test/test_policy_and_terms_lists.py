@@ -12,7 +12,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
-APPS = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends', 'oregram',
+APPS = ['agah', 'azdrive', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends', 'oregram',
         'petrogram', 'quran-guardians', 'torah-guardians']
 
 

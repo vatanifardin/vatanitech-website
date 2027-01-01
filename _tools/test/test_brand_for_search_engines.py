@@ -34,7 +34,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2]
 PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
-APPS = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
+APPS = ['agah', 'azdrive', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
         'oregram', 'petrogram', 'quran-guardians', 'torah-guardians']
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 _WORK = None
@@ -121,7 +121,7 @@ class BrandForSearchEnginesTest(unittest.TestCase):
             self.assertNotIn('</', LD.findall(home(lang))[0])
 
     def test_each_app_says_what_it_is(self):
-        kinds = {'agah': 'SoftwareApplication', 'azphalt': 'VideoGame', 'domino-freedom': 'VideoGame', 'oghuz-legends': 'VideoGame'}
+        kinds = {'agah': 'SoftwareApplication', 'azdrive': 'VideoGame', 'domino-freedom': 'VideoGame', 'oghuz-legends': 'VideoGame'}
         allowed = {'@context', '@type', '@id', 'name', 'description', 'url', 'image', 'applicationCategory', 'operatingSystem',
                    'creativeWorkStatus', 'publisher', 'gamePlatform', 'inLanguage'}
         for app in APPS:
@@ -135,7 +135,7 @@ class BrandForSearchEnginesTest(unittest.TestCase):
                 self.assertEqual(data['url'], f'https://vatanitech.com/{PRE[lang]}{app}/')
                 self.assertEqual(data['description'], html.unescape(re.search(r'<meta name="description" content="([^"]*)"', text).group(1)))
                 self.assertIn(data['name'], re.search(r'<title>(.*?)</title>', text).group(1))
-                self.assertEqual(data['operatingSystem'], 'Windows' if app in ('agah', 'azphalt') else 'Android, iOS')
+                self.assertEqual(data['operatingSystem'], 'Windows' if app in ('agah', 'azdrive') else 'Android, iOS')
                 self.assertTrue((COPY / data['image'].split('vatanitech.com/', 1)[1]).is_file(), app)
                 # Only facts that exist: no aggregateRating, review, offers,
                 # downloadUrl or installUrl before an app is in a store.

@@ -35,7 +35,7 @@ PRE = {'en': '', 'az': 'az/', 'ru': 'ru/'}
 # The apps whose policy is on the site, and the languages of each.
 SEVEN = ['en', 'az', 'ru', 'ar', 'es', 'fr', 'zh']
 THREE = ['en', 'az', 'ru']
-APPS = {'agah': THREE, 'azphalt': THREE,
+APPS = {'agah': THREE, 'azdrive': THREE,
         'bible-guardians': THREE + ['es', 'fr', 'pt', 'de', 'it', 'pl'],
         'domino-freedom': THREE,
         'marinegram': SEVEN + ['pt', 'tr', 'fil', 'ur', 'hi'],
@@ -263,7 +263,7 @@ class PoliciesComeFromTheRepository(unittest.TestCase):
         return change
 
     def test_a_link_that_is_not_https_or_mailto_stops_the_build(self):
-        self.stops(self.add('azphalt/privacy.en.md', 'See [this](javascript:alert(1)).'), 'azphalt/privacy.en.md')
+        self.stops(self.add('azdrive/privacy.en.md', 'See [this](javascript:alert(1)).'), 'azdrive/privacy.en.md')
         self.stops(self.add('oregram/privacy.fr.md', 'Voir [ceci](http://example.com/).'), 'oregram/privacy.fr.md')
 
     def test_a_heading_the_build_does_not_know_stops_it(self):

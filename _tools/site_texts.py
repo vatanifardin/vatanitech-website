@@ -239,14 +239,14 @@ TX = {
               'Toplamaq üçün 60 masa və 60 daş dəsti. Çoxunu yalnız oynayaraq qazandığınız sikkələrlə almaq olar.',
               '60 столов и 60 наборов костяшек для вашей коллекции. Многие стоят только монет, которые вы выигрываете в игре.'),
 # ------------------------- the four apps of 23 December 2026 (owner's word)
-# A panel on the home page each; Azphalt has a page of its own since
+# A panel on the home page each; AzDrive has a page of its own since
 # 24 December 2026. Facts as in the apps' own repositories on 22 December
-# 2026 (Azphalt's on 24 December 2026).  Domino Global, which had its rows
+# 2026 (AzDrive's on 24 December 2026).  Domino Global, which had its rows
 # before these, left on 24 December 2026 (owner: only Domino Freedom goes on).
 'cap_bb': ('Bible Guardians · read the Bible anywhere', 'Bible Guardians · Bibliyanı hər yerdə oxuyun', 'Bible Guardians · Библия всегда с вами'),
 'cap_tg': ('Torah Guardians · Torah, Talmud and the day', 'Torah Guardians · Tövrat, Talmud və gün', 'Torah Guardians · Тора, Талмуд и день'),
 'cap_og': ('Oghuz Legends · heroes of our tales', 'Oghuz Legends · dastanlarımızın qəhrəmanları', 'Oghuz Legends · герои наших сказаний'),
-'cap_ap': ('Azphalt · drive the real Azerbaijan', 'Azphalt · real Azərbaycan yollarında', 'Azphalt · по дорогам настоящего Азербайджана'),
+'cap_ap': ('AzDrive · drive the real Azerbaijan', 'AzDrive · real Azərbaycan yollarında', 'AzDrive · по дорогам настоящего Азербайджана'),
 # Bible Guardians: eight Bible texts, all stored in the app, which speaks
 # the same eight languages. The first words of Genesis are each edition's own.
 'bb_sub': ('Read the Bible, anywhere.', 'Bibliyanı hər yerdə oxuyun.', 'Читайте Библию где угодно.'),
@@ -332,7 +332,7 @@ TX = {
 'og_p3': ('From the mountain pastures to the old cities, all made for the game.',
           'Dağ yaylaqlarından qədim şəhərlərədək, hamısı oyun üçün yaradılıb.',
           'От горных пастбищ до старых городов: всё создано для игры.'),
-# Azphalt: a game for Windows, not for phones (its panel shows that chip).
+# AzDrive: a game for Windows, not for phones (its panel shows that chip).
 # Since 24 December 2026 its map is all of Azerbaijan with Nakhchivan, no
 # longer Absheron alone (Docs/Country.md of its repository: 82,362 km of
 # road, 2.06 million buildings, 109 towns to start in). The numbers of roads
@@ -362,12 +362,12 @@ TX = {
 'ap_p3': ('Built one by one, with the city’s traffic, buses and bus stops around them.',
           'Bir-bir qurulub, ətrafında isə şəhərin nəqliyyatı, avtobusları və dayanacaqları.',
           'Построены одно за другим, а вокруг — городской поток машин, автобусы и остановки.'),
-# Azphalt's own page (/azphalt/, 24 December 2026): its career, and the
+# AzDrive's own page (/azdrive/, 24 December 2026): its career, and the
 # pictures taken in the game with the sources of its map (ap_credits: every
 # source of Docs/DataAndIP.md of the game's repository must stay named).
-'ap_title': ('Azphalt: open-world driving game in Azerbaijan · Vatani Tech',
-             'Azphalt: Azərbaycan yollarında sürücülük oyunu · Vatani Tech',
-             'Azphalt: игра о вождении по дорогам Азербайджана · Vatani Tech'),
+'ap_title': ('AzDrive: open-world driving game in Azerbaijan · Vatani Tech',
+             'AzDrive: Azərbaycan yollarında sürücülük oyunu · Vatani Tech',
+             'AzDrive: игра о вождении по дорогам Азербайджана · Vatani Tech'),
 'ap_desc': ('An open-world driving game for Windows PC on the real roads of Azerbaijan: Baku, Ganja, Shaki, Quba and Nakhchivan, with real sun and weather. In development.',
             'Windows kompüterləri üçün Azərbaycanın real yollarında açıq dünyalı sürücülük oyunu: Bakı, Gəncə, Şəki, Quba və Naxçıvan, real günəş və hava. Hazırlanır.',
             'Игра о вождении в открытом мире для Windows на настоящих дорогах Азербайджана: Баку, Гянджа, Шеки, Губа и Нахчыван, настоящее солнце и погода. В разработке.'),
@@ -402,7 +402,7 @@ TX = {
 'ap_credits': ('Map data: © OpenStreetMap contributors (ODbL). Building outlines: Microsoft Global ML Building Footprints (ODbL). Land cover: © ESA WorldCover project, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Heights: Terrain Tiles, from sources that include NASA SRTM. The fronts of most buildings are made for the game, not copied from life.',
                'Xəritə məlumatları: © OpenStreetMap iştirakçıları (ODbL). Bina konturları: Microsoft Global ML Building Footprints (ODbL). Torpaq örtüyü: © ESA WorldCover layihəsi; ESA WorldCover konsorsiumunun emal etdiyi, dəyişdirilmiş Copernicus Sentinel məlumatları (2021) daxildir. Hündürlüklər: Terrain Tiles, mənbələri arasında NASA SRTM də var. Binaların çoxunun fasadı həyatdan köçürülməyib, oyun üçün yaradılıb.',
                'Картографические данные: © участники OpenStreetMap (ODbL). Контуры зданий: Microsoft Global ML Building Footprints (ODbL). Земной покров: © проект ESA WorldCover; содержит изменённые данные Copernicus Sentinel (2021), обработанные консорциумом ESA WorldCover. Высоты: Terrain Tiles, среди источников — NASA SRTM. Фасады большинства зданий созданы для игры, а не скопированы с натуры.'),
-# The two programs for Windows (Azphalt and Agah): the "coming soon" box of
+# The two programs for Windows (AzDrive and Agah): the "coming soon" box of
 # their pages ({}: the name).
 # The pages of Bible Guardians, Domino Freedom, Oghuz Legends and Torah
 # Guardians (24 December 2026): only what their panels already say (facts of
@@ -981,6 +981,16 @@ TX = {
 'movedg_go': ('Go to OreGram →', 'OreGram-a keçin →', 'Перейти к OreGram →'),
 'movedg_go_privacy': ('OreGram privacy policy →', 'OreGram məxfilik siyasəti →', 'Политика конфиденциальности OreGram →'),
 'movedg_go_terms': ('OreGram terms of use →', 'OreGram istifadə şərtləri →', 'Условия использования OreGram →'),
+# The old addresses of the game for Windows, called Azphalt until 1 January 2027 (owner).
+'movedz_title': ('Azphalt is now called AzDrive · Vatani Tech', 'Azphalt indi AzDrive adlanır · Vatani Tech', 'Azphalt теперь называется AzDrive · Vatani Tech'),
+'movedz_desc': ('Our driving game Azphalt is now called AzDrive.', 'Sürücülük oyunumuz Azphalt indi AzDrive adlanır.', 'Наша игра о вождении Azphalt теперь называется AzDrive.'),
+'movedz_h1': ('Azphalt is now called <em class="s">AzDrive.</em>', 'Azphalt indi <em class="s">AzDrive</em> adlanır.', 'Azphalt теперь называется <em class="s">AzDrive.</em>'),
+'movedz_p': ('It is the same game with a new name. This page takes you on in a few seconds.',
+             'Bu, yeni adla həmin oyundur. Bu səhifə bir neçə saniyəyə sizi oraya aparacaq.',
+             'Это та же игра под новым названием. Через несколько секунд эта страница переведёт вас дальше.'),
+'movedz_go': ('Go to AzDrive →', 'AzDrive-a keçin →', 'Перейти к AzDrive →'),
+'movedz_go_privacy': ('AzDrive privacy policy →', 'AzDrive məxfilik siyasəti →', 'Политика конфиденциальности AzDrive →'),
+'movedz_go_terms': ('AzDrive terms of use →', 'AzDrive istifadə şərtləri →', 'Условия использования AzDrive →'),
 'moved_go': ('Go to PetroGram →', 'PetroGram-a keçin →', 'Перейти к PetroGram →'),
 'moved_go_privacy': ('PetroGram privacy policy →', 'PetroGram məxfilik siyasəti →', 'Политика конфиденциальности PetroGram →'),
 'moved_go_terms': ('PetroGram terms of use →', 'PetroGram istifadə şərtləri →', 'Условия использования PetroGram →'),

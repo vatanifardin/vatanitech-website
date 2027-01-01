@@ -110,7 +110,7 @@ ACCENT = {'oregram': ('226,176,64', '255,226,150'),
           'marinegram': ('86,156,255', '176,214,255'), 'quran-guardians': ('52,190,130', '160,236,200'),
           'domino-freedom': ('60,200,140', '170,240,205'),
           'bible-guardians': ('152,126,255', '212,200,255'), 'torah-guardians': ('104,196,250', '188,230,255'),
-          'oghuz-legends': ('236,96,80', '255,194,178'), 'azphalt': ('255,146,66', '255,208,166'),
+          'oghuz-legends': ('236,96,80', '255,194,178'), 'azdrive': ('255,146,66', '255,208,166'),
           'agah': ('255,184,48', '255,226,160')}
 
 
@@ -220,7 +220,7 @@ def brand_data():
 # download link (installUrl) and price (offers) come (README, "The day an app
 # is released").
 APP_KIND = {
-    'agah': ('SoftwareApplication', 'BusinessApplication'), 'azphalt': ('VideoGame', 'GameApplication'),
+    'agah': ('SoftwareApplication', 'BusinessApplication'), 'azdrive': ('VideoGame', 'GameApplication'),
     'bible-guardians': ('MobileApplication', 'ReferenceApplication'), 'domino-freedom': ('VideoGame', 'GameApplication'),
     'marinegram': ('MobileApplication', 'ReferenceApplication'), 'oghuz-legends': ('VideoGame', 'GameApplication'),
     'oregram': ('MobileApplication', 'ReferenceApplication'), 'petrogram': ('MobileApplication', 'ReferenceApplication'),
@@ -664,7 +664,7 @@ def t_hebrew(cls, d=0):
 
 def t_sky(cls, d, aria, chips, cap, title, text, on=0):
     """The sun going over the sky (Torah Guardians: the times of the day;
-    Azphalt: the real sun over Baku)."""
+    AzDrive: the real sun over Baku)."""
     viz = (f'<div class="sky"><svg viewBox="0 0 420 150" role="img" aria-label="{e(aria)}">'
            '<path class="arc" d="M60 134A150 118 0 0 1 360 134"/>'
            '<g class="sun"><circle class="halo" r="22"/><circle class="disc" r="11"/></g>'
@@ -687,7 +687,7 @@ def t_duel(cls, d=0):
     return tile(cls, viz, t('cap_fight'), t('og_h1'), t('og_p1'), d)
 
 
-# ---- Azphalt: a road that leads to the Flame Towers.
+# ---- AzDrive: a road that leads to the Flame Towers.
 def t_drive(cls, d=0):
     flame = lambda x, h, w: (f'<path class="tower" d="M{x - w} 92C{x - w - 3} {92 - h * .5:g} {x - w * .4:g} {92 - h * .8:g} {x + w * .25:g} {92 - h}'
                              f'C{x + w * .7:g} {92 - h * .75:g} {x + w + 3} {92 - h * .45:g} {x + w} 92Z"/>')
@@ -755,7 +755,7 @@ VSET = {
     'torah-guardians': dict(hz_sched_h='tg_rev_h', hz_sched_p='tg_rev_p', off_p='tg_off_p'),
     'oghuz-legends': dict(flash_term='og_flash_front', flash_meaning='og_flash_back', flash_cards='og_flash_cards', flash_cap='cap_tales',
                           flash_h='og_h2', flash_p='og_p2', more_items='og_stages', more_cap='map_cap', more_h='og_h3', more_p='og_p3'),
-    'azphalt': dict(more_items='ap_places', more_cap='map_cap', more_h='ap_h3', more_p='ap_p3'),
+    'azdrive': dict(more_items='ap_places', more_cap='map_cap', more_h='ap_h3', more_p='ap_p3'),
     'agah': dict(off_p='ag_off_p', lang_h='ag_lang_h', lang_p='ag_lang_p',
                  more_items='ag_checks', more_cap='cap_checked', more_h='ag_h3', more_p='ag_p3'),
 }
@@ -797,7 +797,7 @@ PG_CODES = [code for code, _, _ in PG_LANGS]
 # lib/strings.dart; Domino Freedom: languages in lib/strings.dart; Bible
 # Guardians: lib/l10n/app_*.arb; Torah Guardians: Strings.translations in
 # lib/strings.dart; Oghuz Legends: the columns of its string table; Agah:
-# the languages of ui/strings.js. Azphalt has no list of languages. The band
+# the languages of ui/strings.js. AzDrive has no list of languages. The band
 # of numbers on the home page counts the languages of them all (STATS).
 # OreGram: sixteen since the evening of 24 December 2026 (ten that morning,
 # seven before); zhHant is Traditional Chinese, a language of its own in the
@@ -862,7 +862,7 @@ def panel_tiles(slug, k):
         tiles = [t_hebrew('w7'), t_sky('', .08, 'tg_day_aria', 'tg_day_chips', 'cap_day', 'tg_day_h', 'tg_day_p', 2), t_sched('', .16)]
     elif slug == 'oghuz-legends':
         tiles = [t_duel('w7'), t_flash('', .08), t_more('', .16)]
-    elif slug == 'azphalt':
+    elif slug == 'azdrive':
         tiles = [t_drive('w7'), t_sky('', .08, 'ap_sky_aria', 'ap_sky_chips', 'cap_sky', 'ap_h2', 'ap_p2'), t_more('', .16)]
     elif slug == 'agah':
         tiles = [t_answer('w7'), t_refuse('', .08), t_offline('', .16), t_more('w8', .16, 620)]
@@ -892,9 +892,9 @@ def band(words):
 # assets/img/<address name>-icon.png. An app in PAGES or SOLO has its own page
 # at /<address name>/, and its panel links to it. MarineGram (rows "mg_...")
 # and Quran Guardians (rows "hz_...") joined on 27 November 2026; Bible
-# Guardians, Torah Guardians, Oghuz Legends and Azphalt on 23 December 2026
+# Guardians, Torah Guardians, Oghuz Legends and AzDrive on 23 December 2026
 # (owner), each with a panel here; Agah, the assistant for PDF manuals, on
-# 24 December 2026 (owner: the new product), when Azphalt and Agah also got
+# 24 December 2026 (owner: the new product), when AzDrive and Agah also got
 # a page of their own (SOLO). Three left before they were released:
 # Petro-Rulers on 6 December 2026 (its tools became part of PetroGram's paid
 # Pro tab), Geo-Rulers on 23 December 2026 (owner: no longer planned), whose
@@ -908,11 +908,11 @@ SOON = [
     ('bible-guardians', 'Bible Guardians', 'bb', '104,58,190'),
     ('torah-guardians', 'Torah Guardians', 'tg', '40,92,200'),
     ('oghuz-legends', 'Oghuz Legends', 'og', '176,40,34'),
-    ('azphalt', 'Azphalt', 'ap', '92,84,200'),
+    ('azdrive', 'AzDrive', 'ap', '92,84,200'),
     ('agah', 'Agah', 'ag', '255,176,0'),
 ]
 # The platforms on an app's panel, where they are not Android and iPhone.
-RUNS_ON = {'azphalt': ('Windows PC',), 'agah': ('Windows PC',)}
+RUNS_ON = {'azdrive': ('Windows PC',), 'agah': ('Windows PC',)}
 SOON_BY = {a[0]: a for a in SOON}
 # The order of the tabs on the home page (owner, 26 November 2026; MarineGram
 # and Quran Guardians added at the end on 27 November 2026; Petro-Rulers, the
@@ -924,7 +924,7 @@ SOON_BY = {a[0]: a for a in SOON}
 # to its place by name, not to the end; the build stops if the list is not
 # sorted. An app's number ("App 02") is its place in this list. The first
 # tab is open at the start.
-ORDER = ['agah', 'azphalt', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
+ORDER = ['agah', 'azdrive', 'bible-guardians', 'domino-freedom', 'marinegram', 'oghuz-legends',
          'oregram', 'petrogram', 'quran-guardians', 'torah-guardians']
 _names = [dict({a[0]: a[1] for a in SOON}, petrogram='PetroGram')[s].lower() for s in ORDER]
 if _names != sorted(_names):
@@ -942,14 +942,14 @@ LISTS = {'privacy': '/policies/', 'terms': '/terms/'}
 
 
 # Where each app will be found (owner, 25 December 2026: every app has its
-# download, Azphalt on Steam, the apps for phones in the App Store and on
+# download, AzDrive on Steam, the apps for phones in the App Store and on
 # Google Play; Agah is a program for Windows, and its place is not chosen
 # yet). None: not there yet, and the site says "coming soon". On the day an
 # app is out, put the address of its page in that store here: the menu, the
 # home page and the app's own page then lead to it ("The day an app is
 # released" in README.md has the rest).
 STORES = {s: {'ios': None, 'play': None} for s in ORDER}
-STORES['azphalt'] = {'steam': None}
+STORES['azdrive'] = {'steam': None}
 STORES['agah'] = {'windows': None}
 STORE_NAMES = {'ios': ('App Store', 'iPhone'), 'play': ('Google Play', 'Android'),
                'steam': ('Steam', 'Windows PC'), 'windows': ('Windows', 'PC')}
@@ -1002,7 +1002,7 @@ def dl_section(slug, name, icon, alt, glow, text, mail, motto=''):
 
 def more_of(name):
     """'Discover PetroGram'. Russian: "о" becomes "об" before a name that
-    starts with a vowel (об OreGram, об Azphalt)."""
+    starts with a vowel (об OreGram, об AzDrive)."""
     more = t('discover_of').format(name)
     if L == 'ru' and name[:1] in 'AEIOU':
         more = more.replace(' о ', ' об ')
@@ -1101,7 +1101,7 @@ PAGES = {
 SOLO = {
     'marinegram': ('Marine<em class="s">Gram</em>', 'anchor,globe'),
     'quran-guardians': ('Quran <em class="s">Guardians</em>', 'shield'),
-    'azphalt': ('Az<em class="s">phalt</em>', 'towers'),
+    'azdrive': ('Az<em class="s">Drive</em>', 'towers'),
     'agah': ('Agah', 'eye'),   # one short word: not split in two
     'bible-guardians': ('Bible <em class="s">Guardians</em>', 'cross'),
     'domino-freedom': ('Domino <em class="s">Freedom</em>', 'chain'),
@@ -1204,7 +1204,7 @@ def panel_off(slug):
 # 2026: 5 seconds in total): 2.6 seconds to form (MORPH in assets/hero.js),
 # then still for the rest, 2.4 seconds. A new one every 5 seconds.
 HERO = [('mark', None, None), ('globe', 'cap_globe', None), ('drop', 'cap_drop', None),
-        ('eye', 'cap_ag', 'agah'), ('towers', 'cap_ap', 'azphalt'), ('cross', 'cap_bb', 'bible-guardians'),
+        ('eye', 'cap_ag', 'agah'), ('towers', 'cap_ap', 'azdrive'), ('cross', 'cap_bb', 'bible-guardians'),
         ('chain', 'cap_df', 'domino-freedom'), ('anchor', 'cap_mg', 'marinegram'),
         ('sabres', 'cap_og', 'oghuz-legends'), ('crystal', 'cap_gr', 'oregram'),
         ('shield', 'cap_hz', 'quran-guardians'), ('star', 'cap_tg', 'torah-guardians')]
@@ -1238,7 +1238,7 @@ STATS = [
     # Torah Guardians' he yi), 25 from 24 December (OreGram's ko zhHant).
     (len(ALL_LANGS), 'st_langs'),
     (2247, 'st_terms'),     # the glossaries: PetroGram 517 (6 December 2026), OreGram 600, MarineGram 1,130
-    # Android, iPhone and Windows (Azphalt), as the panels' chips say.
+    # Android, iPhone and Windows (AzDrive), as the panels' chips say.
     # Change it if an app comes to another.
     (3, 'st_platforms'),
 ]
@@ -1531,17 +1531,17 @@ def geo(slug):
 </main>'''
 
 
-# ----------------- MarineGram, Quran Guardians, Azphalt and Agah pages
+# ----------------- MarineGram, Quran Guardians, AzDrive and Agah pages
 # The page of an app that is still being made (SOLO): hero, band, living
 # tiles, the "coming soon" box and the links to its privacy policy and terms. Its
 # texts are the rows "<key>_..." of site_texts.py (key: "mg", "hz", "ap" or
-# "ag"). Azphalt and Agah (24 December 2026) are programs for Windows:
+# "ag"). AzDrive and Agah (24 December 2026) are programs for Windows:
 # their note and "coming soon" text say so (rows "<key>_note" and
-# pc_soon_p). Azphalt's page also shows pictures taken in the
+# pc_soon_p). AzDrive's page also shows pictures taken in the
 # game (SHOTS).
 SHOTS = {
     # the files are assets/img/<name>.webp (1280 x 720), their captions the row ap_shots
-    'azphalt': ['azphalt-flame-towers', 'azphalt-neftchilar', 'azphalt-rain-night', 'azphalt-lahij'],
+    'azdrive': ['azdrive-flame-towers', 'azdrive-neftchilar', 'azdrive-rain-night', 'azdrive-lahij'],
 }
 
 
@@ -1585,7 +1585,7 @@ def solo(slug):
     if slug == 'marinegram':
         tiles = [t_map('w8', 0, PORTS), t_flash('', .08), t_ship('w7'), t_prop('w5', .08), t_hull('w5'), t_offline('w7', .08),
                  t_more('w12', 0, 900)]   # its career and tools
-    elif slug == 'azphalt':
+    elif slug == 'azdrive':
         tiles = [t_drive('w7'), t_sky('w5', .08, 'ap_sky_aria', 'ap_sky_chips', 'cap_sky', 'ap_h2', 'ap_p2'), t_more('w5')]
         # one more: the career (jobs, garage, police)
         V.update(more_items='ap_jobs', more_cap='cap_career', more_h='ap_h4', more_p='ap_p4')
@@ -1794,7 +1794,7 @@ def advertise():
 # 23 December 2026): neither app is on the site.
 exec(rd(T / 'solo_texts.py'))               # defines SOLO_DOCS
 exec(rd(T / 'solo_texts_more.py'))          # adds Petro-Rulers' other four languages, and Geo-Rulers
-exec(rd(T / 'solo_texts_pc.py'))            # adds the two programs for Windows, Agah and Azphalt
+exec(rd(T / 'solo_texts_pc.py'))            # adds the two programs for Windows, Agah and AzDrive
 exec(rd(T / 'solo_texts_four.py'))          # adds Bible Guardians, Domino Freedom, Oghuz Legends, Torah Guardians
 
 
@@ -2123,6 +2123,8 @@ def notfound():
 # after MOVED_WAIT seconds (with a link for at once) to the page, privacy
 # policy or terms of use of the app for the same field, in the same language.
 # Not in the sitemap.
+# Since 1 January 2027 also the pages of the game Azphalt, which is called
+# AzDrive from that day on (owner).
 # old address: (new address, the app that left, the start of its rows, the row of the link)
 MOVED = {
     '/petro-rulers/': ('/petrogram/', 'Petro-Rulers', 'moved', 'moved_go'),
@@ -2132,6 +2134,9 @@ MOVED = {
     '/geo-rulers/privacy/': ('/oregram/privacy/', 'Geo-Rulers', 'movedg', 'movedg_go_privacy'),
     '/geo-rulers/terms/': ('/oregram/terms/', 'Geo-Rulers', 'movedg', 'movedg_go_terms'),
     '/geo-rulers/delete-account/': ('/oregram/', 'Geo-Rulers', 'movedg', 'movedg_go'),
+    '/azphalt/': ('/azdrive/', 'Azphalt', 'movedz', 'movedz_go'),
+    '/azphalt/privacy/': ('/azdrive/privacy/', 'Azphalt', 'movedz', 'movedz_go_privacy'),
+    '/azphalt/terms/': ('/azdrive/terms/', 'Azphalt', 'movedz', 'movedz_go_terms'),
 }
 MOVED_WAIT = 5
 
@@ -2353,7 +2358,7 @@ for L in LANGS:
            page('delete', doc('delete-account', geo_delete_secs(slug), slug, name), f'/{slug}/delete-account/', JS, name=name, app=slug))
         wr(out / slug / 'terms/index.html',
            page('terms', doc('terms', geo_terms_secs[slug], slug, name), f'/{slug}/terms/', JS, name=name, app=slug))
-    # Agah, Azphalt, MarineGram and Quran Guardians: each one's page, privacy
+    # Agah, AzDrive, MarineGram and Quran Guardians: each one's page, privacy
     # policy and terms of use.
     for slug in SOLO:
         wr(out / slug / 'privacy/index.html', page('privacy', solo_doc(slug, 'privacy'), f'/{slug}/privacy/', JS, name=NAME[slug], app=slug))

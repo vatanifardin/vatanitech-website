@@ -1,7 +1,7 @@
 {
  "/": [
-  "5bb62ee21076d58e25cbd73c2e10d604cb7c89fd",
-  "2026-12-25"
+  "7d4a9a32f04319750b703471eb89f5e84ac61370",
+  "2027-01-01"
  ],
  "/agah/": [
   "a8fe4ca4454958f65042ce474756667901c88894",
@@ -16,8 +16,8 @@
   "2026-12-25"
  ],
  "/az/": [
-  "a8cdcfb06f34f582cdf09c4c266e9bd8c797ab4b",
-  "2026-12-25"
+  "6176972494a502227cec7a7f3e240d0f0fa58b1d",
+  "2027-01-01"
  ],
  "/az/agah/": [
   "312cb3f57466efa88f5981bfff4eacc014660e58",
@@ -31,17 +31,17 @@
   "d5f1227a1470a32a5c4c7aee01d23aab56bd3272",
   "2026-12-25"
  ],
- "/az/azphalt/": [
-  "94a1aa048f769e35e3e62809f925b8608c51d776",
-  "2026-12-25"
+ "/az/azdrive/": [
+  "4b7d478afa9f46b2ff149709cdc7413f54816ef3",
+  "2027-01-01"
  ],
- "/az/azphalt/privacy/": [
-  "a8cba65a164f1ed89b994a6d11242bb8ff65c680",
-  "2026-12-25"
+ "/az/azdrive/privacy/": [
+  "a355d927963b1ed10da8ac50aba70015023af64b",
+  "2027-01-01"
  ],
- "/az/azphalt/terms/": [
-  "aedec85c58b2a8bdbaadf00731515bfac70bf821",
-  "2026-12-25"
+ "/az/azdrive/terms/": [
+  "41d41f71729b3115304ced5ec40f13d388dcd3b5",
+  "2027-01-01"
  ],
  "/az/bible-guardians/": [
   "8b3687976d6ca7502f6202deedb33514e5b31665",
@@ -144,12 +144,12 @@
   "2026-12-25"
  ],
  "/az/policies/": [
-  "1171f44a6d4f578ce8cf001c5d09e3ca3ac58ef5",
-  "2026-12-25"
+  "371322d2631b2185c38c041f60d1906afea3086a",
+  "2027-01-01"
  ],
  "/az/privacy/": [
-  "75416909d8cb68485ee08bdbb7530a7aae1c8c3e",
-  "2026-12-26"
+  "7c665695b52e00be916b6034f35de53fc1f1a2bd",
+  "2027-01-01"
  ],
  "/az/quran-guardians/": [
   "bac60425a913624bda8a77dcec4c5478fb0c4033",
@@ -168,8 +168,8 @@
   "2026-12-25"
  ],
  "/az/terms/": [
-  "45f94b1055079b01611ec76b9f1f0aade5d936e4",
-  "2026-12-25"
+  "70d1263a26815a3cee3d4e0117daaad5f1c4b26f",
+  "2027-01-01"
  ],
  "/az/torah-guardians/": [
   "8591ac003932c31284e43a23d94765715b483c2e",
@@ -183,17 +183,17 @@
   "0e81aa960b2f52d8751c6da2efffe4d3895ce72e",
   "2026-12-26"
  ],
- "/azphalt/": [
-  "097bf79a2f687a540ff97a51fc91ea7f7b63a9d4",
-  "2026-12-25"
+ "/azdrive/": [
+  "26f09cc8b57af732afdbf0d141e1493b3713691d",
+  "2027-01-01"
  ],
- "/azphalt/privacy/": [
-  "790de79ed972c9c34b23d56c5fbe5a7be96397a5",
-  "2026-12-25"
+ "/azdrive/privacy/": [
+  "3291672500e81f2e4092db6680a82e7f8521fcaf",
+  "2027-01-01"
  ],
- "/azphalt/terms/": [
-  "cea25a707d09efcc3cb6506bcaeececaf2df6696",
-  "2026-12-25"
+ "/azdrive/terms/": [
+  "da89c76e39a5cd04490a17ddc416631ab215f3da",
+  "2027-01-01"
  ],
  "/bible-guardians/": [
   "94dcb09d28146cbda27be04726a8dd3f09a71ef0",
@@ -296,12 +296,12 @@
   "2026-12-25"
  ],
  "/policies/": [
-  "64294cda2f8c64f7b55f641bdb4b3ae363a2a72f",
-  "2026-12-25"
+  "8c2158b5b0ee5d64f372e4dca5d402a3073268f3",
+  "2027-01-01"
  ],
  "/privacy/": [
-  "cb43bf1319340b681041222f243f35639779da55",
-  "2026-12-26"
+  "2b799582bfdc8451714583642c1c65be2bab0c22",
+  "2027-01-01"
  ],
  "/quran-guardians/": [
   "8f32ae799e5b0772dd9a8e351bf1343141e6fc84",
@@ -320,8 +320,8 @@
   "2026-12-25"
  ],
  "/ru/": [
-  "016f2e8f4dd4c2b399d7e475f3ced797a67efd54",
-  "2026-12-25"
+  "2b576e1ccb8f7dfe570b9357a49c6621bd5ad233",
+  "2027-01-01"
  ],
  "/ru/agah/": [
   "adccd71629cbdf8670c94dd34e3fe97d5f1cf425",
@@ -335,17 +335,17 @@
   "073a4d7448bbdf76813f325dcbf1ac566b109908",
   "2026-12-25"
  ],
- "/ru/azphalt/": [
-  "f1e75f8b1dc8ed57ac898c2d332db53740d8ddf2",
-  "2026-12-25"
+ "/ru/azdrive/": [
+  "fa5e2461890e192a4e9dc1e56ed8893d25000fa0",
+  "2027-01-01"
  ],
- "/ru/azphalt/privacy/": [
-  "549a904bd748ee7485bbf804adf7094e48ec6e26",
-  "2026-12-25"
+ "/ru/azdrive/privacy/": [
+  "0317036178e0bcc0069470d551749adc2dd194d0",
+  "2027-01-01"
  ],
- "/ru/azphalt/terms/": [
-  "ac0b61b119a0176bcf8d386e0a706e5a8c44e26c",
-  "2026-12-25"
+ "/ru/azdrive/terms/": [
+  "1f9eb659e4fb3013cecb12dfb9cd2aaf321aadb9",
+  "2027-01-01"
  ],
  "/ru/bible-guardians/": [
   "472bf1157ee1ccdad577f4f78fba612c350656e2",
@@ -448,12 +448,12 @@
   "2026-12-25"
  ],
  "/ru/policies/": [
-  "274be002f13defc2d813ead9f2972dd552411d48",
-  "2026-12-25"
+  "6ac3d2bb78add495745c844f168e3eecf7f42a57",
+  "2027-01-01"
  ],
  "/ru/privacy/": [
-  "f2a3ab75ee3ba1d14ccb995eab1fdd0608c96fab",
-  "2026-12-26"
+  "81887aaab54aa86e1b35ec095b73099f6a51fb2e",
+  "2027-01-01"
  ],
  "/ru/quran-guardians/": [
   "581e65ee1c95398d3296aa3a1c3671104b3922d4",
@@ -472,8 +472,8 @@
   "2026-12-25"
  ],
  "/ru/terms/": [
-  "060de2e9c7e5fa31693f4bd51d4c60e6a0934b42",
-  "2026-12-25"
+  "601c61fabeedba366a7697e5f2b899cf2c9c088e",
+  "2027-01-01"
  ],
  "/ru/torah-guardians/": [
   "b691a2f4e22792bbeec0efd1f8fdfbe8ce615931",
@@ -488,8 +488,8 @@
   "2026-12-26"
  ],
  "/terms/": [
-  "780cda8a1373ca08308e1cb6c5217be624e7a0e9",
-  "2026-12-25"
+  "e1b016348a2fbe38e4c642cfddd08b6f7c5aa1c5",
+  "2027-01-01"
  ],
  "/torah-guardians/": [
   "74a3ee248abb47bc58ae3ac6b6c0bc1a20ddffd2",

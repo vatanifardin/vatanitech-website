@@ -1,4 +1,4 @@
-# Terms of use of the two programs for Windows, Agah and Azphalt (24 December
+# Terms of use of the two programs for Windows, Agah and AzDrive (24 December
 # 2026), in the site's three languages: /<app>/terms/. Added to SOLO_DOCS of
 # solo_texts.py (same plain lines: "# " the title, "@ " a small grey line,
 # "## " a heading, "- " a list item, anything else a paragraph; {MAIL} is the
@@ -75,7 +75,7 @@ Agah находится в разработке и пока не выпущен�
   },
 }
 
-#   - Azphalt (repository "Azphalt", an Unreal Engine game; not released,
+#   - AzDrive (repository "AzDrive", an Unreal Engine game; not released,
 #     no version number yet): no account, sign-in, ads, purchases,
 #     statistics or crash reports, and no code that uses the internet; the
 #     engine's crash reporter is left out (IncludeCrashReporter=False in
@@ -85,21 +85,21 @@ Agah находится в разработке и пока не выпущен�
 #     Engine. The policy says what the game's own "Privacy policy" page says
 #     (its menu is in English, so "Privacy policy" and "New game" stay in
 #     English in every language): change the two together. The terms name
-#     the owners of the map data as the Azphalt page does (ap_credits in
+#     the owners of the map data as the AzDrive page does (ap_credits in
 #     site_texts.py; Docs/DataAndIP.md of the game), and say what its
 #     README says: distances and timetables are for play, not navigation.
-#     Azphalt is a working title.
-SOLO_DOCS['azphalt'] = {
+#     Until 1 January 2027 the game was called Azphalt, a working title.
+SOLO_DOCS['azdrive'] = {
   'terms': {
-    'en': '''# Azphalt – Terms of use
-By playing Azphalt you agree to these terms. They are short and written in plain language.
+    'en': '''# AzDrive – Terms of use
+By playing AzDrive you agree to these terms. They are short and written in plain language.
 ## 1. A game, not a map
-Azphalt is a game. Its roads, names, distances, signs, speed limits, bus lines and timetables are made from open map data and from estimates, for play only, and can differ from the real ones. Never use the game for navigation or to plan a real journey. The fines and penalty points in the game follow the game's own reading of the rules and are not legal information. The game does not teach driving: on a real road, follow the traffic rules and do not copy what you do in the game.
+AzDrive is a game. Its roads, names, distances, signs, speed limits, bus lines and timetables are made from open map data and from estimates, for play only, and can differ from the real ones. Never use the game for navigation or to plan a real journey. The fines and penalty points in the game follow the game's own reading of the rules and are not legal information. The game does not teach driving: on a real road, follow the traffic rules and do not copy what you do in the game.
 ## 2. What is real and what is invented
 The towns, the streets and some landmarks are real, and the map carries the names of real buildings and places, businesses among them, as they stand in OpenStreetMap. These names belong to their owners; that they appear in the game does not mean that the owners take part in it or approve it. Most building fronts and house numbers, the filling stations, the cars and their names, and the people are invented; the shop signs along the streets name kinds of shops, not real businesses. Nobody is modelled after a real person. Number plates are random, and any match with a real car is chance.
 The game shows traffic, police chases and damaged cars; there are no weapons, and nobody is hurt. It has no official age rating yet. Money in the game is earned only by playing: it cannot be bought and has no value outside the game.
 ## 3. Still being made
-Azphalt is in development and has not been released. Azphalt is a working title, and the name may change. The game has been tried on few computers so far.
+AzDrive is in development and has not been released. The game has been tried on few computers so far.
 ## 4. No warranty
 The game is provided “as is”, without any warranty. To the extent the law allows, the developer is not liable for any loss or damage resulting from its use.
 ## 5. Content and licences
@@ -108,16 +108,16 @@ The map is made from open data, each used under its own open licence: roads, nam
 You may share screenshots and videos of your play for personal, non-commercial use.
 ## 6. Changes and contact
 These terms may change with new versions of the game. Questions: write to {MAIL}. Privacy: see the privacy policy.
-@ Last updated: 24 December 2026''',
-    'az': '''# Azphalt – İstifadə şərtləri
-Azphalt oynamaqla bu şərtlərlə razılaşırsınız. Onlar qısadır və sadə dillə yazılıb.
+@ Last updated: 1 January 2027''',
+    'az': '''# AzDrive – İstifadə şərtləri
+AzDrive oynamaqla bu şərtlərlə razılaşırsınız. Onlar qısadır və sadə dillə yazılıb.
 ## 1. Oyundur, xəritə deyil
-Azphalt oyundur. Yolları, adları, məsafələri, nişanları, sürət hədləri, avtobus xətləri və cədvəlləri açıq xəritə məlumatlarından və təxminlərdən, yalnız oyun üçün hazırlanıb və həqiqi olanlardan fərqlənə bilər. Oyundan heç vaxt naviqasiya üçün və ya həqiqi səfəri planlaşdırmaq üçün istifadə etməyin. Oyundakı cərimələr və cərimə balları qaydaların oyunun öz yozumuna əsaslanır və hüquqi məlumat deyil. Oyun maşın sürməyi öyrətmir: həqiqi yolda yol hərəkəti qaydalarına əməl edin və oyunda etdiklərinizi təkrarlamayın.
+AzDrive oyundur. Yolları, adları, məsafələri, nişanları, sürət hədləri, avtobus xətləri və cədvəlləri açıq xəritə məlumatlarından və təxminlərdən, yalnız oyun üçün hazırlanıb və həqiqi olanlardan fərqlənə bilər. Oyundan heç vaxt naviqasiya üçün və ya həqiqi səfəri planlaşdırmaq üçün istifadə etməyin. Oyundakı cərimələr və cərimə balları qaydaların oyunun öz yozumuna əsaslanır və hüquqi məlumat deyil. Oyun maşın sürməyi öyrətmir: həqiqi yolda yol hərəkəti qaydalarına əməl edin və oyunda etdiklərinizi təkrarlamayın.
 ## 2. Nə həqiqidir, nə uydurulub
 Şəhərlər, küçələr və bəzi tanınmış tikililər həqiqidir; xəritədə həqiqi binaların və yerlərin, o cümlədən müəssisələrin adları OpenStreetMap-da olduğu kimi göstərilir. Bu adlar öz sahiblərinə məxsusdur; onların oyunda görünməsi sahiblərin oyunda iştirak etdiyi və ya onu bəyəndiyi demək deyil. Binaların fasadlarının və ev nömrələrinin çoxu, yanacaqdoldurma məntəqələri, maşınlar və onların adları, insanlar uydurulub; küçələrdəki mağaza lövhələri həqiqi müəssisələri deyil, mağaza növlərini bildirir. Heç kim həqiqi insana bənzədilməyib. Dövlət nömrə nişanları təsadüfidir və həqiqi maşınla hər hansı uyğunluq təsadüfdür.
 Oyunda nəqliyyat axını, polis təqibləri və zədələnmiş maşınlar göstərilir; silah yoxdur və heç kim xəsarət almır. Oyunun hələ rəsmi yaş reytinqi yoxdur. Oyundakı pul yalnız oynamaqla qazanılır: onu almaq olmur və oyundan kənarda dəyəri yoxdur.
 ## 3. Hələ hazırlanır
-Azphalt hazırlanma mərhələsindədir və buraxılmayıb. Azphalt işçi addır və dəyişə bilər. Oyun hələlik az sayda kompüterdə sınanıb.
+AzDrive hazırlanma mərhələsindədir və buraxılmayıb. Oyun hələlik az sayda kompüterdə sınanıb.
 ## 4. Zəmanət yoxdur
 Oyun heç bir zəmanət olmadan “olduğu kimi” təqdim olunur. Qanunun icazə verdiyi həddə tərtibatçı onun istifadəsindən yaranan heç bir itki və ya ziyana görə məsuliyyət daşımır.
 ## 5. Məzmun və lisenziyalar
@@ -126,16 +126,16 @@ Xəritə açıq məlumatlardan hazırlanıb və hər biri öz açıq lisenziyas�
 Oyununuzun ekran görüntülərini və videolarını şəxsi, qeyri-kommersiya məqsədilə paylaşa bilərsiniz.
 ## 6. Dəyişikliklər və əlaqə
 Bu şərtlər oyunun yeni versiyaları ilə dəyişə bilər. Suallar üçün {MAIL} ünvanına yazın. Məxfilik: “Məxfilik siyasəti”nə baxın.
-@ Son yenilənmə: 24 dekabr 2026''',
-    'ru': '''# Azphalt – Условия использования
-Играя в Azphalt, вы соглашаетесь с этими условиями. Они короткие и написаны простым языком.
+@ Son yenilənmə: 1 yanvar 2027''',
+    'ru': '''# AzDrive – Условия использования
+Играя в AzDrive, вы соглашаетесь с этими условиями. Они короткие и написаны простым языком.
 ## 1. Игра, а не карта
-Azphalt — игра. Её дороги, названия, расстояния, знаки, ограничения скорости, автобусные маршруты и расписания составлены по открытым картографическим данным и по оценкам, только для игры, и могут отличаться от настоящих. Никогда не используйте игру для навигации или чтобы спланировать настоящую поездку. Штрафы и штрафные баллы в игре основаны на собственном прочтении правил игрой и не являются юридической информацией. Игра не учит вождению: на настоящей дороге соблюдайте правила дорожного движения и не повторяйте того, что делаете в игре.
+AzDrive — игра. Её дороги, названия, расстояния, знаки, ограничения скорости, автобусные маршруты и расписания составлены по открытым картографическим данным и по оценкам, только для игры, и могут отличаться от настоящих. Никогда не используйте игру для навигации или чтобы спланировать настоящую поездку. Штрафы и штрафные баллы в игре основаны на собственном прочтении правил игрой и не являются юридической информацией. Игра не учит вождению: на настоящей дороге соблюдайте правила дорожного движения и не повторяйте того, что делаете в игре.
 ## 2. Что настоящее и что придумано
 Города, улицы и некоторые достопримечательности настоящие; на карте есть названия настоящих зданий и мест, в том числе предприятий, в том виде, в каком они записаны в OpenStreetMap. Эти названия принадлежат их владельцам; то, что они видны в игре, не означает, что владельцы участвуют в ней или одобряют её. Большинство фасадов и номеров домов, заправочные станции, машины и их названия, люди придуманы; вывески магазинов на улицах называют виды магазинов, а не настоящие предприятия. Никто не списан с настоящего человека. Номерные знаки случайны, и любое совпадение с настоящей машиной — случайность.
 В игре показаны дорожное движение, полицейские погони и повреждённые машины; оружия нет, и никто не страдает. У игры пока нет официального возрастного рейтинга. Деньги в игре зарабатываются только игрой: их нельзя купить, и вне игры они ничего не стоят.
 ## 3. Ещё создаётся
-Azphalt находится в разработке и пока не выпущена. Azphalt — рабочее название, и оно может измениться. Игра пока испытана на немногих компьютерах.
+AzDrive находится в разработке и пока не выпущена. Игра пока испытана на немногих компьютерах.
 ## 4. Без гарантий
 Игра предоставляется «как есть», без каких-либо гарантий. В пределах, допускаемых законом, разработчик не несёт ответственности за любые убытки или ущерб от её использования.
 ## 5. Содержимое и лицензии
@@ -144,6 +144,6 @@ Azphalt находится в разработке и пока не выпуще
 Вы можете делиться скриншотами и видео своей игры для личного некоммерческого использования.
 ## 6. Изменения и связь
 Эти условия могут меняться с новыми версиями игры. Вопросы: пишите на {MAIL}. Конфиденциальность: см. «Политику конфиденциальности».
-@ Последнее обновление: 24 декабря 2026 г.''',
+@ Последнее обновление: 1 января 2027 г.''',
   },
 }

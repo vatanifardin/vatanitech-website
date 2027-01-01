@@ -339,7 +339,7 @@
     return dust(sh);
   }
 
-  // The three Flame Towers of Baku with a road running up to them (Azphalt).
+  // The three Flame Towers of Baku with a road running up to them (AzDrive).
   function makeTowers() {
     const sh = blank();
     // each: foot (x, z), height, half width, which way its tip leans

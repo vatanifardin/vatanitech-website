@@ -254,12 +254,13 @@ def app_data(slug, desc):
     return json.dumps(node, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
 
-def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved=None):
+def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved=None, wait=None):
     """One whole page. key picks its title and description in site_texts.py;
     path is its address in English ("/petrogram/"), the same in every language.
     name: another app, whose name replaces PetroGram in the
     title and description; app: that app's folder on the site, for the footer;
-    moved: for an old address (MOVED), the page it leads on to."""
+    moved: for an old address (MOVED, RENAMED), the page it leads on to;
+    wait: after how many seconds, MOVED_WAIT if not given."""
     title, desc = html.escape(t(key + '_title')), html.escape(t(key + '_desc'))
     if name:
         title, desc = (x.replace('PetroGram', name) for x in (title, desc))
@@ -267,7 +268,7 @@ def page(key, body, path='/', scripts=(), found=True, name=None, app=None, moved
     inline = []  # the text of every inline script of the page, for csp()
     if moved:   # an old address: search engines stay out, and the page moves on by itself
         seo = (f'<meta name="robots" content="noindex">\n'
-               f'<meta http-equiv="refresh" content="{MOVED_WAIT}; url={u(moved)}">\n')
+               f'<meta http-equiv="refresh" content="{MOVED_WAIT if wait is None else wait}; url={u(moved)}">\n')
         switch = lang_links(path)
     elif found:   # tell search engines where the page is and where its other languages are
         seo = (f'<link rel="canonical" href="{SITE}{u(path)}">\n'
@@ -2123,8 +2124,6 @@ def notfound():
 # after MOVED_WAIT seconds (with a link for at once) to the page, privacy
 # policy or terms of use of the app for the same field, in the same language.
 # Not in the sitemap.
-# Since 1 January 2027 also the pages of the game Azphalt, which is called
-# AzDrive from that day on (owner).
 # old address: (new address, the app that left, the start of its rows, the row of the link)
 MOVED = {
     '/petro-rulers/': ('/petrogram/', 'Petro-Rulers', 'moved', 'moved_go'),
@@ -2134,9 +2133,6 @@ MOVED = {
     '/geo-rulers/privacy/': ('/oregram/privacy/', 'Geo-Rulers', 'movedg', 'movedg_go_privacy'),
     '/geo-rulers/terms/': ('/oregram/terms/', 'Geo-Rulers', 'movedg', 'movedg_go_terms'),
     '/geo-rulers/delete-account/': ('/oregram/', 'Geo-Rulers', 'movedg', 'movedg_go'),
-    '/azphalt/': ('/azdrive/', 'Azphalt', 'movedz', 'movedz_go'),
-    '/azphalt/privacy/': ('/azdrive/privacy/', 'Azphalt', 'movedz', 'movedz_go_privacy'),
-    '/azphalt/terms/': ('/azdrive/terms/', 'Azphalt', 'movedz', 'movedz_go_terms'),
 }
 MOVED_WAIT = 5
 
@@ -2147,6 +2143,25 @@ def moved_page(target, left, k, go):
 <h1>{t(k + '_h1')}</h1>
 <p>{t(k + '_p')}</p>
 <p><a href="{u(target)}">{t(go)}</a></p>
+</main>'''
+
+
+# The game's old addresses: until 1 January 2027 it had another name. They
+# lead on at once, and nothing on the way, not even the title or what a shared
+# link shows, says the old name (owner, 2 January 2027). GitHub Pages cannot
+# forward by itself, so each is a small page whose head, menu of languages and
+# link are those of the page it leads to. Not in the sitemap.
+# old address: (new address, the row of its title)
+RENAMED = {
+    '/azphalt/': ('/azdrive/', 'ap'),
+    '/azphalt/privacy/': ('/azdrive/privacy/', 'privacy'),
+    '/azphalt/terms/': ('/azdrive/terms/', 'terms'),
+}
+
+
+def renamed_page(target):
+    return f'''<main class="doc" style="text-align:center;padding:160px 24px">
+<h1><a href="{u(target)}" lang="en">AzDrive →</a></h1>
 </main>'''
 
 
@@ -2375,6 +2390,10 @@ for L in LANGS:
     # The old addresses of the apps that left (MOVED).
     for old_path, (target, left, k, go) in MOVED.items():
         wr(out / old_path.strip('/') / 'index.html', page(k, moved_page(target, left, k, go), old_path, JS, moved=target))
+    # The game's old addresses (RENAMED).
+    for old_path, (target, k) in RENAMED.items():
+        wr(out / old_path.strip('/') / 'index.html',
+           page(k, renamed_page(target), target, name='AzDrive', app='azdrive', moved=target, wait=0))
     wr(out / '404.html', page('nf', notfound(), '/404.html', JS, found=False))
     # A certificate shows a person's name: search engines stay out, and the
     # page is not in the sitemap.

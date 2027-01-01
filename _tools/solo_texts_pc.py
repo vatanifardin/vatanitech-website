@@ -88,7 +88,7 @@ Agah находится в разработке и пока не выпущен�
 #     the owners of the map data as the AzDrive page does (ap_credits in
 #     site_texts.py; Docs/DataAndIP.md of the game), and say what its
 #     README says: distances and timetables are for play, not navigation.
-#     Until 1 January 2027 the game was called Azphalt, a working title.
+#     Until 1 January 2027 the game had a working title.
 SOLO_DOCS['azdrive'] = {
   'terms': {
     'en': '''# AzDrive – Terms of use

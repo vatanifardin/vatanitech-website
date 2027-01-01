@@ -39,7 +39,7 @@ class Lists(unittest.TestCase):
             if name.startswith(('_', '.')) or '<footer class="site-footer">' not in read(name):
                 continue
             pre = next((p for p in ('az/', 'ru/') if name.startswith(p)), '')
-            top = name[len(pre):].split('/')[0]
+            top = name[len(pre):].split('/')[0].replace('azphalt', 'azdrive')  # RENAMED in build.py
             html = read(name)
             footer = html[html.index('<footer class="site-footer">'):html.index('</footer>')]
             found = [h for h in re.findall(r'href="([^"#]+)"', re.sub(r'<div class="foot-langs".*', '', footer, flags=re.S))

@@ -209,25 +209,28 @@ class TheNewPages(unittest.TestCase):
 
 
 class TheGameHasANewName(unittest.TestCase):
-    """Owner, 1 January 2027: the game Azphalt is called AzDrive. Its old
-    addresses stay, as small pages that lead on; nothing else names it."""
+    """Owner, 1 and 2 January 2027: the game has a new name, AzDrive. Its old
+    addresses lead on at once, and no page says the old name, not even those."""
     OLD = {f'{pre}azphalt/{kind}' for pre in PRE.values() for kind in ('', 'privacy/', 'terms/')}
 
-    def test_only_the_old_addresses_know_the_old_name(self):
+    def test_no_page_says_the_old_name(self):
         for name, html in pages():
-            if name.removesuffix('index.html') not in self.OLD:
-                self.assertNotRegex(html, r'(?i)azphalt', name)
+            self.assertNotRegex(html, r'(?i)azphalt', name)
         for f in ('sitemap.xml', 'assets/hero.js', 'assets/site.js', 'assets/site.css'):
             self.assertNotRegex((SITE / f).read_text(encoding='utf-8'), r'(?i)azphalt', f)
 
-    def test_each_old_address_leads_to_the_same_page_of_azdrive(self):
+    def test_each_old_address_leads_at_once_to_the_same_page_of_azdrive(self):
+        head = lambda html, tag: re.search(tag, html).group(1)
         for old in self.OLD:
             html = (SITE / old / 'index.html').read_text(encoding='utf-8')
             to = '/' + old.replace('azphalt', 'azdrive')
-            self.assertRegex(html, rf'<meta http-equiv="refresh" content="\d+; url={re.escape(to)}">', old)
+            self.assertIn(f'<meta http-equiv="refresh" content="0; url={to}">', html, old)
             self.assertIn(f'href="{to}"', html, old)
             self.assertIn('<meta name="robots" content="noindex">', html, old)
-            self.assertTrue((SITE / to.lstrip('/') / 'index.html').is_file(), to)
+            new = (SITE / to.lstrip('/') / 'index.html').read_text(encoding='utf-8')
+            for tag in (r'<title>([^<]*)', r'name="description" content="([^"]*)', r'og:title" content="([^"]*)',
+                        r'og:description" content="([^"]*)', r'og:url" content="([^"]*)', r'og:image" content="([^"]*)'):
+                self.assertEqual(head(html, tag), head(new, tag), (old, tag))
 
 
 class EveryPage(unittest.TestCase):
